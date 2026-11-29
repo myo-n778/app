@@ -23,3 +23,15 @@
 
   window.QuizExplanation = { contentFor, render };
 })();
+
+document.addEventListener('keydown', event => {
+  if (![' ', 'Enter', 'ArrowRight'].includes(event.key) || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+  const next = document.getElementById('next-btn-action');
+  if (!next || next.disabled || !next.getClientRects().length ||
+      getComputedStyle(next).visibility !== 'visible') return;
+  const field = event.target.closest?.('input,textarea,select,button,a[href],summary,[contenteditable=true],[role=button]');
+  if (field && field !== next && !field.disabled) return;
+  event.preventDefault();
+  if (!event.repeat) next.click();
+});
